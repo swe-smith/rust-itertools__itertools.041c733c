@@ -33,10 +33,10 @@ where
                 };
 
             if is_less_than(&heap[origin], &heap[replacement_idx]) {
+                return;
+            } else {
                 heap.swap(origin, replacement_idx);
                 origin = replacement_idx;
-            } else {
-                return;
             }
         }
     }
