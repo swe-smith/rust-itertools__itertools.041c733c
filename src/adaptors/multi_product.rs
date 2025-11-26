@@ -124,7 +124,7 @@ where
             // Only the first time.
             NotYetPopulated => {
                 let next: Option<Vec<_>> = inner.iters.iter_mut().map(|i| i.iter.next()).collect();
-                if next.is_none() || inner.iters.is_empty() {
+                if next.is_none() && inner.iters.is_empty() {
                     // This cartesian product had at most one item to generate and now ends.
                     self.0 = ProductEnded;
                 } else {
