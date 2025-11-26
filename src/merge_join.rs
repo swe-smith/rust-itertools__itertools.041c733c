@@ -198,7 +198,7 @@ impl<T: PartialOrd> OrderingOrBool<T, T> for MergeLte {
         right
     }
     fn merge(&mut self, left: T, right: T) -> (Option<Either<T, T>>, Self::MergeResult) {
-        if left <= right {
+        if left >= right {
             (Some(Either::Right(right)), left)
         } else {
             (Some(Either::Left(left)), right)
