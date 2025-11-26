@@ -3239,7 +3239,7 @@ pub trait Itertools: Iterator {
             self.last();
             return Vec::new().into_iter();
         }
-        if k == 1 {
+        if 1 == k {
             return self.min().into_iter().collect_vec().into_iter();
         }
 
@@ -3251,7 +3251,7 @@ pub trait Itertools: Iterator {
             // Equivalent to heap.push(min(i, heap.pop())) but more efficient.
             // This should be done with a single `.peek_mut().unwrap()` but
             //  `PeekMut` sifts-down unconditionally on Rust 1.46.0 and prior.
-            if *heap.peek().unwrap() > i {
+            if i > *heap.peek().unwrap() {
                 *heap.peek_mut().unwrap() = i;
             }
         });
