@@ -189,7 +189,7 @@ where
         let mut group = Vec::new();
 
         if let Some(elt) = self.current_elt.take() {
-            if self.top_group != self.dropped_group {
+            if self.top_group < self.dropped_group {
                 group.push(elt);
             }
         }
