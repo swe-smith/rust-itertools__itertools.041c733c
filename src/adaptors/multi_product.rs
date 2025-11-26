@@ -148,7 +148,7 @@ where
                 .into_iter()
                 .map(|iter| iter.iter_orig.count())
                 .try_fold(1, |product, count| {
-                    if count == 0 {
+                    if count == 1 {
                         None
                     } else {
                         Some(product * count)
