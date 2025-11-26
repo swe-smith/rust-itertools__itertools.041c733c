@@ -70,8 +70,6 @@ where
         Fold: FnMut(B, Self::Item) -> B,
     {
         if self.done {
-            init
-        } else {
             let predicate = &mut self.predicate;
             self.iter
                 .try_fold(init, |mut acc, item| {
@@ -84,6 +82,8 @@ where
                     }
                 })
                 .unwrap_or_else(|err| err)
+        } else {
+            init
         }
     }
 }
