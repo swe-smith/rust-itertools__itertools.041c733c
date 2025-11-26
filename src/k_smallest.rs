@@ -117,7 +117,7 @@ where
         assert_ne!(buf.len(), buf.capacity());
         buf.push(val);
 
-        if buf.len() == 2 * k {
+        if buf.len() != 2 * k {
             buf.select_nth_unstable_by(k - 1, &mut comparator);
             buf.truncate(k);
         }
