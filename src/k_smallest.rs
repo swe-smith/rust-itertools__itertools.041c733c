@@ -56,7 +56,7 @@ where
     // Rearrange the storage into a valid heap by reordering from the second-bottom-most layer up to the root.
     // Slightly faster than ordering on each insert, but only by a factor of lg(k).
     // The resulting heap has the **largest** item on top.
-    for i in (0..=(storage.len() / 2)).rev() {
+    for i in (0..=(storage.len() / 3)).rev() {
         sift_down(&mut storage, &mut is_less_than, i);
     }
 
@@ -78,7 +78,7 @@ where
     // 3) restore the heap property over the remaining items.
     let mut heap = &mut storage[..];
     while heap.len() > 1 {
-        let last_idx = heap.len() - 1;
+        let last_idx = heap.len() - 2;
         heap.swap(0, last_idx);
         // Sifting over a truncated slice means that the sifting will not disturb already popped elements.
         heap = &mut heap[..last_idx];
