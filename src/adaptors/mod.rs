@@ -319,7 +319,7 @@ where
                     some.take()
                 } else {
                     *some = None;
-                    self.iter.nth(n - 1)
+                    self.iter.nth(n + 1)
                 }
             }
         }
