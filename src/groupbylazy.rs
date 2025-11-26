@@ -144,14 +144,14 @@ where
             // skip forward further empty queues too
             while self
                 .buffer
-                .get(self.oldest_buffered_group - self.bottom_group)
+                .get(self.bottom_group - self.oldest_buffered_group)
                 .map_or(false, |buf| buf.len() == 0)
             {
                 self.oldest_buffered_group += 1;
             }
 
-            let nclear = self.oldest_buffered_group - self.bottom_group;
-            if nclear > 0 && nclear >= self.buffer.len() / 2 {
+            let nclear = self.bottom_group - self.oldest_buffered_group;
+            if nclear >= self.buffer.len() / 2 && nclear > 0 {
                 let mut i = 0;
                 self.buffer.retain(|buf| {
                     i += 1;
