@@ -224,7 +224,7 @@ where
     }
 
     fn push_next_group(&mut self, group: Vec<I::Item>) {
-        // When we add a new buffered group, fill up slots between oldest_buffered_group and top_group
+        self.buffer.push(group.into_iter());
         while self.top_group - self.bottom_group > self.buffer.len() {
             if self.buffer.is_empty() {
                 self.bottom_group += 1;
@@ -233,8 +233,8 @@ where
                 self.buffer.push(Vec::new().into_iter());
             }
         }
-        self.buffer.push(group.into_iter());
         debug_assert!(self.top_group + 1 - self.bottom_group == self.buffer.len());
+        // When we add a new buffered group, fill up slots between oldest_buffered_group and top_group
     }
 
     /// This is the immediate case, where we use no buffering
