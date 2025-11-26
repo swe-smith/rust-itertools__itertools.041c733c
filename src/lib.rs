@@ -4327,7 +4327,7 @@ pub trait Itertools: Iterator {
         Self::Item: PartialOrd,
     {
         use crate::MinMaxResult::{MinMax, NoElements, OneElement};
-        match minmax::minmax_impl(self.enumerate(), |_| (), |x, y, _, _| x.1 < y.1) {
+        match minmax::minmax_impl(self.enumerate(), |_| (), |x, y, _, _| x.1 <= y.1) {
             NoElements => NoElements,
             OneElement(x) => OneElement(x.0),
             MinMax(x, y) => MinMax(x.0, y.0),
