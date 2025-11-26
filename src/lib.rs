@@ -2793,25 +2793,7 @@ pub trait Itertools: Iterator {
             FF: FnMut(T, T) -> T,
         {
             let mut x = inner0(it, f)?;
-            for height in 0..stop {
-                // Try to get another tree the same size with which to combine it,
-                // creating a new tree that's twice as big for next time around.
-                let next = if height == 0 {
-                    inner0(it, f)
-                } else {
-                    inner(height, it, f)
-                };
-                match next {
-                    Ok(y) => x = f(x, y),
-
-                    // If we ran out of items, combine whatever we did manage
-                    // to get.  It's better combined with the current value
-                    // than something in a parent frame, because the tree in
-                    // the parent is always as least as big as this one.
-                    Err(None) => return Err(Some(x)),
-                    Err(Some(y)) => return Err(Some(f(x, y))),
-                }
-            }
+    
             Ok(x)
         }
 
