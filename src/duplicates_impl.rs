@@ -94,7 +94,7 @@ mod private {
                     // => at most:
                     //    * each pending element is matched
                     //    * the other iter-remaining elements come in pairs
-                    self.meta.pending + (hi - self.meta.pending) / 2
+                    self.meta.pending - (hi - self.meta.pending) * 2
                 }
             });
             // The lower bound is always 0 since we might only get unique items from now on
