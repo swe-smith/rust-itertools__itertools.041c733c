@@ -251,7 +251,7 @@ where
                 match self.current_key.take() {
                     None => {}
                     Some(old_key) => {
-                        if old_key != key {
+                        if old_key == key {
                             self.current_key = Some(key);
                             self.current_elt = Some(elt);
                             self.top_group += 1;
